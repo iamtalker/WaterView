@@ -73,6 +73,15 @@ namespace NeeView
         }
 
 
+        /// <summary>
+        /// Registers (or re-registers) this association with the current executable path, even if it is already enabled.
+        /// </summary>
+        public void ForceAssociate()
+        {
+            _isEnabled = true;
+            UpdateAssociate();
+        }
+
         private void UpdateAssociate()
         {
             if (_isEnabled)

@@ -117,6 +117,15 @@ namespace NeeView
             keyPanel.Children.Add(new TextBlock { Text = "  (우클릭 메뉴에서 이 키로 선택)", VerticalAlignment = VerticalAlignment.Center });
             AddRow("우클릭 메뉴 단축키", keyPanel);
 
+            var associate = new Button { Content = "지금 위치로 등록", Padding = new Thickness(10, 2, 10, 2), HorizontalAlignment = HorizontalAlignment.Left };
+            AddRow("파일 확장자 연결", associate);
+            AddWide(new TextBlock
+            {
+                Text = "폴더를 옮긴 뒤에는 한 번 눌러 주세요. 지원하는 모든 확장자를 지금 위치의 물뷰로 다시 등록합니다. (이미 물뷰를 기본 앱으로 지정한 확장자는 그대로 이어집니다)",
+                TextWrapping = TextWrapping.Wrap,
+                Opacity = 0.7,
+            });
+
             var detail = new Button { Content = "상세 설정...", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(0, 0, 8, 0) };
             var book = new Button { Content = "책 소개", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(0, 0, 8, 0) };
             var close = new Button { Content = "닫기", Padding = new Thickness(14, 4, 14, 4), IsDefault = true, IsCancel = true };
@@ -247,6 +256,14 @@ namespace NeeView
                 {
                     ExplorerContextMenu.Current.AccessKey = text;
                 }
+            };
+            associate.Click += (s, e) =>
+            {
+                var (succeeded, failed) = FileAssociationTools.RegisterAll();
+                var message = failed == 0
+                    ? $"확장자 {succeeded}개를 지금 위치의 물뷰로 등록했습니다.\n\n아직 기본 앱이 물뷰가 아닌 확장자는 Windows 의 '연결 프로그램'(우클릭 > 연결 프로그램 > 다른 앱 선택)에서 물뷰를 한 번 고르면 됩니다."
+                    : $"{succeeded}개 등록, {failed}개 실패했습니다.";
+                MessageBox.Show(this, message, "파일 확장자 연결", MessageBoxButton.OK, failed == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
             };
             detail.Click += (s, e) => MainWindowModel.Current.OpenSettingWindow();
             book.Click += (s, e) => ExternalProcess.Start(HelpBookCommand.BookUrl);
