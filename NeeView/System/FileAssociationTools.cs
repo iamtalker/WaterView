@@ -25,30 +25,6 @@ namespace NeeView
         }
 
         /// <summary>
-        /// Registers every supported file type with the current executable path (one touch, also fixes stale paths after the folder was moved).
-        /// </summary>
-        /// <returns>(registered count, failed count)</returns>
-        public static (int Succeeded, int Failed) RegisterAll()
-        {
-            int succeeded = 0, failed = 0;
-            foreach (var association in FileAssociationCollectionFactory.Create())
-            {
-                try
-                {
-                    association.ForceAssociate();
-                    succeeded++;
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine(ex.Message);
-                    failed++;
-                }
-            }
-            RefreshShellIcons();
-            return (succeeded, failed);
-        }
-
-        /// <summary>
         /// ファイル関連付け変更をシェルに通知してアイコン表示を更新する
         /// </summary>
         public static unsafe void RefreshShellIcons()
