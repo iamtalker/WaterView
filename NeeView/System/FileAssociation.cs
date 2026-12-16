@@ -78,6 +78,13 @@ namespace NeeView
         /// </summary>
         public void ForceAssociate()
         {
+            // 예전 기본 아이콘(NeeView 의 File.ico / Book.ico)이거나 없어진 경로면 물뷰 아이콘으로 바꾼다. 직접 고른 아이콘은 그대로 둔다.
+            var iconFileName = System.IO.Path.GetFileName(_icon.FilePath);
+            if (iconFileName is "File.ico" or "Book.ico" || !System.IO.File.Exists(_icon.FilePath))
+            {
+                _icon = new FileAssociationIcon(_category);
+            }
+
             _isEnabled = true;
             UpdateAssociate();
         }

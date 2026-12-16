@@ -19,8 +19,8 @@
     {
         public static string ToIconPath(this FileAssociationCategory category)
         {
-            var fileName = category is FileAssociationCategory.Image ? "File.ico" : "Book.ico";
-            return System.IO.Path.Combine(Environment.AssemblyFolder, "Libraries", fileName);
+            // 물뷰 아이콘(물방울)은 실행 파일에 들어 있다. 우클릭 메뉴와 같은 아이콘을 쓴다.
+            return Environment.AssemblyLocation;
         }
     }
 }
